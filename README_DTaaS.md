@@ -35,6 +35,8 @@ returns to empty.
 
 The DT framework is a thin top layer; ROSE (active learning), AsyncFlow,
 ORBIT and Rhapsody below it exist and run today. Details:
+[the framework's architecture page](https://radicaldoppelganger.readthedocs.io/en/latest/develop/architecture/);
+AmSC-specific notes stay in
 [architecture/dt-framework.md](architecture/dt-framework.md).
 
 ## Reproduce

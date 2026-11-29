@@ -16,6 +16,24 @@ and what v1 does not do on
 This file keeps only what is specific to AmSC and was deliberately not
 moved.  The earlier draft is in git history.
 
+**Background reading:** `High_Level_DT_Framework.pptx`,
+`Digital_Twin_Design_Doc.pdf`.
+
+## Layer stack
+
+The framework is the top layer of the RADICAL stack:
+
+```
+L5 Doppelganger (radical.doppelganger) → L4 ROSE → L3 AsyncFlow → L2 Rhapsody → L1 ORBIT
+```
+
+On the service, Rhapsody appears twice: control-side engines on the
+broker (`OrbitExecutionBackend`, forwarding tasks over ORBIT) and
+compute-side backends on the endpoints (thread pool, Dragon, others).
+ORBIT carries tasks, hosts the `dt` plugin on the broker, and can carry
+the twins' streams.  The earlier draft numbered ORBIT L2.5 between
+AsyncFlow and Rhapsody; the docs number it L1.
+
 ## AmSC vocabulary and the code
 
 The AmSC design used terms the code does not.  How they map:
@@ -39,8 +57,9 @@ routes are the hook for an AmSC portal.
 
 ## Gap register: status
 
-The draft's gap register, against the framework's `devel` branch
-(2026-11):
+The draft's gap register, judged against the framework's `devel`
+branch as of 2026-11.  The `latest` docs linked above are built from
+`devel` too, so they describe the same code.
 
 | # | Piece | Status |
 |---|---|---|
@@ -77,14 +96,21 @@ path cannot meet a requirement:
    Streams or similar?
 2. **Selector semantics:** argmax per capability, weighted blend, or
    contextual selection?
-3. **Model registry:** publish models as MLflow references
-   (`use-cases/AMSC-MLFLOW-SETUP.md`) and move the bytes out of band,
-   rather than publishing model parameters.
-4. **Declarative spec:** a YAML graph spec extending the `rose/spec`
-   pattern one level up (sources, capabilities, agents, graph,
-   deployment, tracking), cast over the working API rather than ahead
-   of it.  Capability contracts would double as A2A agent-card material
-   (G12).
+3. **Model registry:** should models be published as MLflow
+   references (`use-cases/AMSC-MLFLOW-SETUP.md`), with the bytes moved
+   out of band, rather than as model parameters?
+4. **Declarative spec:** is a YAML graph spec wanted, extending the
+   `rose/spec` pattern one level up (sources, capabilities, agents,
+   graph, deployment, tracking) and cast over the working API rather
+   than ahead of it?  Capability contracts could then double as A2A
+   agent-card material (G12).
+5. **First demo:** which use case drives it, and where does its
+   inference loop run: a Stellar-AI recipe (e.g. a streaming source
+   feeding the fine-tuning or M3DC1 loop) with the edge simulated on a
+   login or service node, or a use case with a real external streaming
+   host?
+6. **A2A vocabulary:** how far should the spec adopt A2A terms:
+   "science agent" or "agent"?
 
 ## Diagrams
 

@@ -32,7 +32,9 @@ broker (`OrbitExecutionBackend`, forwarding tasks over ORBIT) and
 compute-side backends on the endpoints (thread pool, Dragon, others).
 ORBIT carries tasks, hosts the `dt` plugin on the broker, and can carry
 the twins' streams.  The earlier draft numbered ORBIT L2.5 between
-AsyncFlow and Rhapsody; the docs number it L1.
+AsyncFlow and Rhapsody; the docs number it L1.  The 2026-08 deck and
+`presentations/dtaas-architecture.svg` use the earlier numbering, with
+raw resources as L1.
 
 ## AmSC vocabulary and the code
 
@@ -78,10 +80,11 @@ branch as of 2026-11.  The `latest` docs linked above are built from
 
 ## Pub/sub at DOE sites
 
-The draft compared backends for the edge streams.  The framework chose
-ORBIT eventing (`DT_STREAM_BACKEND=orbit`): every endpoint already
-reaches the broker over one outbound WSS connection, so the streams
-need no further egress.  The alternatives remain the fallback if that
+The draft compared backends for the edge streams.  For shared and
+multi-site deployments the framework uses ORBIT eventing
+(`DT_STREAM_BACKEND=orbit`; the default, `zmq`, is a loopback broker for
+local work): every endpoint already reaches the broker over one outbound
+WSS connection, so the streams need no further egress.  The alternatives remain the fallback if that
 path cannot meet a requirement:
 
 | Option | Semantics | DOE-site concern |
